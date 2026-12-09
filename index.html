@@ -109,6 +109,30 @@
   .feature h3{font-size:1.05rem; font-weight:800; color:var(--teal-dark)}
   .feature p{font-size:.93rem; color:var(--muted); line-height:1.7}
 
+  /* ---------- أثر الصدقة (stats) ---------- */
+  .stats-band{
+    margin-top:28px; border-radius:28px; padding:34px 22px 28px;
+    background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal) 60%,var(--teal-light) 100%);
+    color:var(--cream); box-shadow:0 14px 36px rgba(11,74,62,.22);
+  }
+  .stats-band .dedication-line{text-align:center; color:var(--mint); font-size:.98rem; max-width:560px; margin:0 auto}
+  .counters{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px; margin-top:24px}
+  .counter{
+    background:rgba(248,246,241,.09); border:1px solid rgba(248,246,241,.24);
+    border-radius:20px; padding:18px 8px 14px; text-align:center;
+  }
+  .counter .num{font-size:2rem; font-weight:800; line-height:1.2; font-variant-numeric:tabular-nums}
+  .counter .lbl{font-size:.9rem; color:var(--mint); margin-top:2px}
+  .sheikh-subs{margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+  .sheikh-sub{
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+    background:rgba(248,246,241,.07); border:1px solid rgba(248,246,241,.18);
+    border-radius:14px; padding:10px 14px; font-size:.93rem;
+  }
+  .sheikh-sub b{font-variant-numeric:tabular-nums}
+  .stats-meta{text-align:center; color:var(--mint-deep); font-size:.88rem; margin-top:20px}
+  .stats-note{text-align:center; color:var(--muted); font-size:.9rem; margin-top:14px}
+
   /* ---------- QR ---------- */
   .qr-box{
     margin:28px auto 0; max-width:420px; text-align:center;
@@ -182,6 +206,27 @@
     </div>
   </section>
 
+  <section id="athar-alsadaqa">
+    <h2>🌿 أثر الصدقة</h2>
+    <p class="sub">أرقام حقيقية من البوت والقناة — بلا أي بيانات شخصية</p>
+    <div class="stats-band">
+      <p class="dedication-line">صدقة جارية عن وليد وعائلته (والده ووالدته وزوجته وأولاده) — كل درس يُفتح وكل سلسلة تُتمّ أثرٌ يبقى، فلا تنسوهم من صالح دعائكم</p>
+      <div class="counters" id="counters">
+        <div class="counter"><div class="num" data-k="lessons_total">…</div><div class="lbl">درس في المكتبة</div></div>
+        <div class="counter"><div class="num" data-k="series_total">…</div><div class="lbl">سلسلة مرتبة</div></div>
+        <div class="counter"><div class="num" data-k="audio_total">…</div><div class="lbl">درس صوتي مفهرس</div></div>
+        <div class="counter"><div class="num" data-k="lessons_opened">…</div><div class="lbl">مرة فُتح درس</div></div>
+        <div class="counter"><div class="num" data-k="series_completed">…</div><div class="lbl">سلسلة أُتمّت</div></div>
+        <div class="counter"><div class="num" data-k="bot_users">…</div><div class="lbl">مستخدم للبوت</div></div>
+        <div class="counter"><div class="num" data-k="active_plans">…</div><div class="lbl">خطة سماع نشطة</div></div>
+        <div class="counter"><div class="num" data-k="channel_members">…</div><div class="lbl">مشترك في مجلس أثر العلم</div></div>
+      </div>
+      <div class="sheikh-subs" id="sheikh-subs"></div>
+      <p class="stats-meta" id="stats-meta">جارٍ تحميل الأرقام…</p>
+    </div>
+    <p class="stats-note">الأرقام مجمّعة فقط (لا أسماء ولا بيانات لأي مستخدم)، وتُحدّث كل ٦ ساعات.</p>
+  </section>
+
   <section>
     <h2>امسح وابدأ</h2>
     <p class="sub">وجّه كاميرا هاتفك إلى الكود، أو اضغط الزر بالأعلى</p>
@@ -201,5 +246,35 @@
   <p><a href="https://t.me/Athar_alim_bot">t.me/Athar_alim_bot</a> · <a href="https://t.me/majlis_athar">t.me/majlis_athar</a></p>
 </footer>
 
+<script>
+(function(){
+  var fmt = function(n){ return Number(n).toLocaleString('ar-EG'); };
+  fetch('stats.json', {cache:'no-cache'})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(s){
+      document.querySelectorAll('#counters .num').forEach(function(el){
+        var v = s[el.getAttribute('data-k')];
+        el.textContent = (v === null || v === undefined) ? '—' : fmt(v);
+      });
+      var box = document.getElementById('sheikh-subs');
+      (s.subscribers_per_sheikh || []).forEach(function(x){
+        var d = document.createElement('div');
+        d.className = 'sheikh-sub';
+        var name = document.createElement('span');
+        name.textContent = 'مشتركو ' + x.name;
+        var b = document.createElement('b');
+        b.textContent = fmt(x.subscribers);
+        d.appendChild(name); d.appendChild(b); box.appendChild(d);
+      });
+      document.getElementById('stats-meta').textContent =
+        'آخر تحديث: ' + (s.updated_at_display || s.updated_at || '') +
+        ' · ' + (s.update_frequency || '');
+    })
+    .catch(function(){
+      document.getElementById('stats-meta').textContent =
+        'الأرقام غير متاحة مؤقتاً — حاول بعد قليل';
+    });
+})();
+</script>
 </body>
 </html>

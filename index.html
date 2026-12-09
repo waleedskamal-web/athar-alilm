@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أثر العلم — دروسٌ تترك أثراً</title>
+<meta name="description" content="بوت تيليجرام يجمع دروس خمسة من المشايخ في سلاسل مرتبة، مع بحث وخطة سماع ودرس اليوم وإشعارات بالجديد.">
+<meta property="og:title" content="أثر العلم — دروسٌ تترك أثراً">
+<meta property="og:description" content="بوت تيليجرام لدروس المشايخ: سلاسل مرتبة، بحث، خطة سماع، درس اليوم، وإذاعة القرآن الكريم.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="avatar.png">
+<meta name="theme-color" content="#0b4a3e">
+<link rel="icon" type="image/png" href="avatar.png">
+<style>
+  :root{
+    --teal:#0e5548; --teal-light:#0f5b4e; --teal-dark:#0b4a3e;
+    --cream:#f8f6f1; --mint:#e3efeb; --mint-deep:#a8cdc2;
+    --ink:#123b33; --muted:#4d6b64;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic","Geeza Pro",Arial,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal) 55%,var(--teal-light) 100%);
+    color:var(--cream); text-align:center;
+    padding:56px 20px 64px; position:relative; overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:""; position:absolute; border:2px solid rgba(227,239,235,.14);
+    border-radius:50%; width:420px; height:420px;
+  }
+  .hero::before{top:-220px; inset-inline-start:-160px}
+  .hero::after{bottom:-260px; inset-inline-end:-160px}
+  .hero .inner{position:relative; z-index:1}
+  .avatar{
+    width:148px; height:148px; border-radius:50%;
+    border:3px solid rgba(248,246,241,.55);
+    box-shadow:0 14px 36px rgba(0,0,0,.35);
+    object-fit:cover; background:var(--teal-dark);
+  }
+  .hero h1{font-size:clamp(2.4rem,9vw,3.6rem); font-weight:800; margin-top:18px; letter-spacing:.5px}
+  .tagline{font-size:clamp(1.15rem,4.5vw,1.5rem); color:var(--mint); margin-top:2px}
+  .divider{display:flex; align-items:center; justify-content:center; gap:14px; margin:22px auto 0; max-width:320px}
+  .divider::before,.divider::after{content:""; flex:1; height:2px; background:rgba(168,205,194,.6); border-radius:2px}
+  .divider span{width:11px; height:11px; background:var(--cream); transform:rotate(45deg); flex:none}
+  .hero p.lead{max-width:560px; margin:20px auto 0; font-size:1.05rem; color:#eef4f1}
+  .dedication{
+    max-width:600px; margin:26px auto 0; padding:14px 20px;
+    background:rgba(248,246,241,.09); border:1px solid rgba(248,246,241,.28);
+    border-radius:16px; font-size:.98rem; color:var(--mint);
+  }
+  .cta{
+    display:inline-block; margin-top:30px; padding:16px 46px;
+    background:var(--cream); color:var(--teal-dark);
+    font-size:1.25rem; font-weight:800; text-decoration:none;
+    border-radius:999px; box-shadow:0 12px 30px rgba(0,0,0,.32);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover,.cta:active{transform:translateY(-2px); box-shadow:0 16px 36px rgba(0,0,0,.38)}
+  .cta small{display:block; font-size:.85rem; font-weight:600; color:var(--muted); direction:ltr; margin-top:2px}
+
+  /* ---------- Sections ---------- */
+  section{padding:52px 0 8px}
+  h2{font-size:1.7rem; font-weight:800; color:var(--teal-dark); text-align:center}
+  .sub{text-align:center; color:var(--muted); margin-top:4px}
+
+  .sheikhs{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-top:28px}
+  .sheikh{
+    background:#fff; border:1px solid var(--mint); border-radius:20px;
+    padding:22px 12px 18px; text-align:center;
+    box-shadow:0 4px 16px rgba(11,74,62,.06);
+  }
+  .sheikh .mark{
+    width:54px; height:54px; margin:0 auto 10px; border-radius:50%;
+    background:var(--mint); color:var(--teal-dark);
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+  }
+  .sheikh h3{font-size:1.08rem; font-weight:800; color:var(--teal-dark)}
+  .sheikh p{font-size:.88rem; color:var(--muted)}
+  .sheikh.wide{grid-column:1/-1; background:var(--mint); border-color:var(--mint-deep)}
+
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:28px}
+  .feature{
+    background:#fff; border:1px solid var(--mint); border-radius:20px; padding:20px;
+    display:flex; gap:14px; align-items:flex-start;
+    box-shadow:0 4px 16px rgba(11,74,62,.06);
+  }
+  .feature .icon{
+    flex:none; width:48px; height:48px; border-radius:14px;
+    background:var(--teal); color:var(--cream);
+    display:flex; align-items:center; justify-content:center; font-size:1.35rem;
+  }
+  .feature h3{font-size:1.05rem; font-weight:800; color:var(--teal-dark)}
+  .feature p{font-size:.93rem; color:var(--muted); line-height:1.7}
+
+  /* ---------- QR ---------- */
+  .qr-box{
+    margin:28px auto 0; max-width:420px; text-align:center;
+    background:#fff; border:1px solid var(--mint); border-radius:28px;
+    padding:30px 24px 26px; box-shadow:0 10px 32px rgba(11,74,62,.10);
+  }
+  .qr-box img{width:min(260px,72vw); height:auto; border-radius:12px}
+  .qr-box .link{direction:ltr; font-weight:800; color:var(--teal-dark); font-size:1.1rem; margin-top:12px}
+  .qr-box p{color:var(--muted); font-size:.95rem}
+
+  footer{
+    margin-top:56px; padding:30px 20px 38px; text-align:center;
+    background:var(--teal-dark); color:var(--mint); font-size:.93rem;
+  }
+  footer .name{color:var(--cream); font-weight:800; font-size:1.05rem}
+  footer a{color:var(--cream)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <img class="avatar" src="avatar.png" alt="شعار بوت أثر العلم">
+    <h1>أثر العلم</h1>
+    <div class="tagline">دروسٌ تترك أثراً</div>
+    <div class="divider"><span></span></div>
+    <p class="lead">بوت على تيليجرام يجمع لك دروس خمسة من المشايخ في مكان واحد،
+      مرتبة في سلاسل، تصل إليها بضغطة واحدة وتتابعها على مهل.</p>
+    <div class="dedication">🌿 صدقة جارية عن وليد وعائلته (والده ووالدته وزوجته وأولاده) — لا تنسوهم من صالح دعائكم</div>
+    <a class="cta" href="https://t.me/Athar_alim_bot">ابدأ البوت على تيليجرام
+      <small>t.me/Athar_alim_bot</small>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>المشايخ</h2>
+    <p class="sub">خمسة أصوات، ومكتبة واحدة تجمعهم</p>
+    <div class="sheikhs">
+      <div class="sheikh"><div class="mark">📚</div><h3>م. أمجد سمير</h3><p>تزكية وتربية</p></div>
+      <div class="sheikh"><div class="mark">📚</div><h3>م. علاء حامد</h3><p>دروس وسلاسل</p></div>
+      <div class="sheikh"><div class="mark">📚</div><h3>د. هيثم طلعت</h3><p>دروس وسلاسل</p></div>
+      <div class="sheikh"><div class="mark">📚</div><h3>د. محمد الغليظ</h3><p>دروس وسلاسل</p></div>
+      <div class="sheikh"><div class="mark">📚</div><h3>م. أحمد عامر</h3><p>دروس وسلاسل</p></div>
+      <div class="sheikh wide"><div class="mark">🎧</div><h3>بودكاست وعي</h3><p>حلقات صوتية مختارة</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>ماذا يقدم البوت؟</h2>
+    <p class="sub">كل ما تحتاجه لمتابعة دروسك دون تشتيت</p>
+    <div class="features">
+      <div class="feature"><div class="icon">📚</div><div>
+        <h3>سلاسل مرتبة</h3><p>دروس كل شيخ مجمعة في سلاسلها بالترتيب، مع زر «التالي في السلسلة» لتكمل من حيث وقفت.</p></div></div>
+      <div class="feature"><div class="icon">🔍</div><div>
+        <h3>بحث سريع</h3><p>ابحث بكلمة من عنوان الدرس وستصل إليه فوراً، حتى لو كتبتها بهمزة أو تاء مربوطة مختلفة.</p></div></div>
+      <div class="feature"><div class="icon">🗓</div><div>
+        <h3>خطة سماع</h3><p>اختر سلسلة وعدد دروس أسبوعياً، وسيتابع البوت تقدمك خطوة بخطوة.</p></div></div>
+      <div class="feature"><div class="icon">☀️</div><div>
+        <h3>درس اليوم</h3><p>درس مختار يصلك كل صباح، بداية هادئة ليومك.</p></div></div>
+      <div class="feature"><div class="icon">🔔</div><div>
+        <h3>إشعارات الجديد</h3><p>اشترك في مشايخك المفضلين، وسيصلك تنبيه فور نزول درس جديد.</p></div></div>
+      <div class="feature"><div class="icon">🌿</div><div>
+        <h3>إذاعة القرآن</h3><p>بث إذاعة القرآن الكريم من القاهرة داخل البوت، بضغطة واحدة.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>امسح وابدأ</h2>
+    <p class="sub">وجّه كاميرا هاتفك إلى الكود، أو اضغط الزر بالأعلى</p>
+    <div class="qr-box">
+      <img src="qr.png" alt="رمز QR لفتح بوت أثر العلم على تيليجرام">
+      <div class="link">t.me/Athar_alim_bot</div>
+      <p>شارك الكود مع من تحب، فالدالّ على الخير كفاعله</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="name">🌿 أثر العلم</div>
+  <p>جميع الدروس روابط إلى القنوات الرسمية للمشايخ، والبوت لا يستضيف أي محتوى.</p>
+  <p>صدقة جارية عن وليد وعائلته — لا تنسوهم من صالح دعائكم</p>
+  <p><a href="https://t.me/Athar_alim_bot">t.me/Athar_alim_bot</a></p>
+</footer>
+
+</body>
+</html>

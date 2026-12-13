@@ -1,12 +1,12 @@
 {
-  "lessons_total": 1522,
+  "lessons_total": 1537,
   "audio_total": 201,
   "series_total": 73,
   "sheikhs_total": 21,
-  "lessons_opened": 7,
+  "lessons_opened": 8,
   "series_completed": 0,
-  "bot_users": 55,
-  "active_plans": 0,
+  "bot_users": 60,
+  "active_plans": 1,
   "subscribers_per_sheikh": [
     {
       "name": "م. أمجد سمير",
@@ -94,7 +94,7 @@
     }
   ],
   "channel_members": 6,
-  "updated_at": "2026-12-13T16:50:33+02:00",
-  "updated_at_display": "13/12/2026 — 16:50 بتوقيت القاهرة",
+  "updated_at": "2026-12-13T22:50:33+02:00",
+  "updated_at_display": "13/12/2026 — 22:50 بتوقيت القاهرة",
   "update_frequency": "تُحدّث كل ٦ ساعات"
 }

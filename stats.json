@@ -1,11 +1,11 @@
 {
-  "lessons_total": 2132,
+  "lessons_total": 2266,
   "audio_total": 201,
   "series_total": 76,
   "sheikhs_total": 21,
-  "lessons_opened": 27,
+  "lessons_opened": 32,
   "series_completed": 0,
-  "bot_users": 120,
+  "bot_users": 131,
   "active_plans": 2,
   "subscribers_per_sheikh": [
     {
@@ -94,7 +94,7 @@
     }
   ],
   "channel_members": 8,
-  "updated_at": "2026-12-27T09:59:49+02:00",
-  "updated_at_display": "27/12/2026 — 09:59 بتوقيت القاهرة",
+  "updated_at": "2026-12-30T13:13:47+02:00",
+  "updated_at_display": "30/12/2026 — 13:13 بتوقيت القاهرة",
   "update_frequency": "تُحدّث كل ٣ أيام"
 }

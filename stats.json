@@ -1,11 +1,11 @@
 {
-  "lessons_total": 2266,
+  "lessons_total": 2395,
   "audio_total": 201,
-  "series_total": 76,
+  "series_total": 115,
   "sheikhs_total": 21,
-  "lessons_opened": 32,
+  "lessons_opened": 37,
   "series_completed": 0,
-  "bot_users": 131,
+  "bot_users": 142,
   "active_plans": 2,
   "subscribers_per_sheikh": [
     {
@@ -86,7 +86,7 @@
     },
     {
       "name": "الشيخ محمد خيري",
-      "subscribers": 0
+      "subscribers": 1
     },
     {
       "name": "د. نبيل العوضي",
@@ -94,7 +94,7 @@
     }
   ],
   "channel_members": 8,
-  "updated_at": "2026-12-30T13:13:47+02:00",
-  "updated_at_display": "30/12/2026 — 13:13 بتوقيت القاهرة",
+  "updated_at": "2027-01-02T09:59:10+02:00",
+  "updated_at_display": "02/01/2027 — 09:59 بتوقيت القاهرة",
   "update_frequency": "تُحدّث كل ٣ أيام"
 }
